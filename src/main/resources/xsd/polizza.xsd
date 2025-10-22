@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://www.example.com/polizza"
+           xmlns:tns="http://www.example.com/polizza"
+           elementFormDefault="qualified">
+
+    <!-- Tipo per un ordine -->
+    <xs:complexType name="Polizza">
+        <xs:sequence>
+            <xs:element name="idPolizza" type="xs:int"/>
+            <xs:element name="idTipoPolizza" type="xs:int"/>
+            <xs:element name="idClasse" type="xs:int"/>
+            <xs:element name="cdIntestatario" type="xs:string"/>
+            <xs:element name="idStatoPolizza" type="xs:int"/>
+            <xs:element name="numPolizza" type="xs:string"/>
+            <xs:element name="dtInizio" type="xs:date"/>
+            <xs:element name="dtFine" type="xs:date"/>
+            <xs:element name="note" type="xs:string"/>
+            <xs:element name="utenteC" type="xs:string"/>
+            <xs:element name="valido" type="xs:int"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Elemento per la richiesta di creazione ordine -->
+    <xs:element name="CreatePolizzaRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="idTipoPolizza" type="xs:int"/>
+                <xs:element name="idClasse" type="xs:int"/>
+                <xs:element name="cdIntestatario" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Elemento per la risposta di creazione ordine -->
+    <xs:element name="CreatePolizzaResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="polizza" type="tns:Polizza"/>
+                <xs:element name="success" type="xs:boolean"/>
+                <xs:element name="message" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Elemento per la richiesta di recupero ordine -->
+    <xs:element name="GetPolizzaRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="idPolizza" type="xs:int"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Elemento per la risposta di recupero ordine -->
+    <xs:element name="GetPolizzaResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="polizza" type="tns:Polizza"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Elemento per la richiesta di lista ordini -->
+    <xs:element name="GetAllPolizzaRequest">
+        <xs:complexType>
+            <xs:sequence>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Elemento per la risposta di lista ordini -->
+    <xs:element name="GetAllPolizzaResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="polizza" type="tns:Polizza" maxOccurs="unbounded" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="UpdatePolizzaRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="polizzaNuova" type="tns:Polizza"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="UpdatePolizzaResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="polizza" type="tns:Polizza"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Elemento per la richiesta di recupero ordine -->
+    <xs:element name="DeletePolizzaRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="idPolizza" type="xs:int"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Elemento per la risposta di recupero ordine -->
+    <xs:element name="DeletePolizzaResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="message" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
